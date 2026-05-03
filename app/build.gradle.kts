@@ -29,7 +29,7 @@ android {
     buildFeatures {
       compose = true
       aidl = false
-      buildConfig = false
+      buildConfig = true
       shaders = false
     }
 
@@ -66,9 +66,11 @@ dependencies {
   androidTestImplementation(libs.androidx.compose.ui.test.junit4)
   debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-  // Firebase AI Logic (Gemini)
+  // Firebase AI Logic (Gemini) + App Check
   implementation(platform(libs.firebase.bom))
   implementation(libs.firebase.ai)
+  implementation(libs.firebase.appcheck.playintegrity)
+  debugImplementation(libs.firebase.appcheck.debug)
 
   // Tests
   testImplementation(libs.junit)

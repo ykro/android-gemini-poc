@@ -20,7 +20,8 @@ sealed interface UiState {
 class ChatViewModel : ViewModel() {
 
   private val model =
-    Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel("gemini-2.5-flash")
+    Firebase.ai(backend = GenerativeBackend.googleAI())
+      .generativeModel("gemini-3.1-flash-lite-preview")
 
   var uiState by mutableStateOf<UiState>(UiState.Idle)
     private set
